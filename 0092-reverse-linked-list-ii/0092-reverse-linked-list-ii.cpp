@@ -11,32 +11,31 @@
 class Solution {
 public:
     ListNode* reverseBetween(ListNode* head, int left, int right) {
+        if (!head || left == right) return head;
+
+        ListNode* dummy = new ListNode(0);
+        dummy->next = head;
+        ListNode* prevLeft = dummy;
+
+        for (int i = 1; i < left; i++) {
+            prevLeft = prevLeft->next;
+        }
+
+        ListNode* leftNode = prevLeft->next; 
         
-        ListNode* current = head;
-        vector<int> vec;
-        int iLeft = left-1;
-        int iRight = right -1;
+        ListNode* prev = NULL;
+        ListNode* current = leftNode;
 
-        while(current != NULL)
-        {
-              vec.push_back(current->val);
-              current = current->next;
+        for (int i = 0; i <= right - left; i++) {
+            ListNode* next = current->next;
+            current->next = prev;
+            prev = current;
+            current = next;
         }
 
-        while(iLeft <= iRight)
-        {
-            int temp = vec[iLeft];
-            vec[iLeft]=vec[iRight];
-            vec[iRight] = temp;
-            iLeft++;
-            iRight--;
-        }
-        current = head;
-        for(int i=0;i < vec.size();i++)
-        {
-            current->val = vec[i];
-            current = current->next;
-        }
-        return head;
+        prevLeft->next = prev;
+        leftNode->next = current;
+
+        return dummy->next;
     }
 };
