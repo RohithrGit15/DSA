@@ -12,20 +12,17 @@ class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
         
-        ListNode* Current = head;
-        vector<int> vec;
+        ListNode* previous = NULL;
+        ListNode* current = head;
 
-        while(Current != NULL)
+        while(current != NULL)
         {
-            vec.push_back(Current->val);
-            Current = Current->next;
-        }
-        Current = head;
-        for(int i = vec.size() - 1;i >= 0;i--)
-        {
-            Current->val = vec[i];
-            Current = Current->next;
-        }
-        return head;
+            ListNode* next = current->next;
+            current->next = previous;
+            previous = current;
+            current = next;
+        } 
+        return previous;
     }
+    
 };
