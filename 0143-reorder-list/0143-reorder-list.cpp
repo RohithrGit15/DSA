@@ -11,38 +11,40 @@
 class Solution {
 public:
     void reorderList(ListNode* head) {
-        
-        if(head == NULL || head->next == NULL)
-        {
+        if (head == NULL || head->next == NULL) {
             return;
         }
-        vector<ListNode*> vecList;
-
-        ListNode* current = head;
-
-        while(current != NULL)
-        {
-            vecList.push_back(current);
-            current = current->next;
+        ListNode* slow = head;
+        ListNode* fast = head;
+        while (fast->next != NULL && fast->next->next != NULL) {
+            slow = slow->next;
+            fast = fast->next->next;
         }
 
-        int left = 0;
-        int right = vecList.size() - 1;
+        
+        ListNode* secondHalf = slow->next;
+        slow->next = NULL;
 
-        while(left < right)
-        {
-            vecList[left]->next = vecList[right];
-            left++;
-
-            if(left == right)
-            {
-                break;
-            }
-
-            vecList[right]->next = vecList[left];
-            right--;
-
+        ListNode* previous = NULL;
+        while (secondHalf != NULL) {
+            ListNode* next = secondHalf->next;
+            secondHalf->next = previous;
+            previous = secondHalf;
+            secondHalf = next;
         }
-        vecList[left]->next = NULL;
+
+       
+        ListNode* left = head;
+        ListNode* right = previous;
+        while (left != NULL && right != NULL) {
+            ListNode* leftnext = left->next;
+            ListNode* rightnext = right->next;
+
+            left->next = right;
+            right->next = leftnext;
+
+            left = leftnext;
+            right = rightnext;
+        }
     }
 };
