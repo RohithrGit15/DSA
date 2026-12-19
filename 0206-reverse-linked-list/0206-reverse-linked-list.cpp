@@ -21,8 +21,7 @@ public:
             current->next = previous;
             previous = current;
             current = next;
-        } 
+        }
         return previous;
     }
-    
 };
