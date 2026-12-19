@@ -2,21 +2,28 @@ class Solution {
 public:
     int islandPerimeter(vector<vector<int>>& grid) {
 
-        int row = grid.size();
-        int col = grid[0].size();
+        int perimeter = 0;
 
-        int iPerimeter = 0;
-        for (int i = 0; i < row; i++) {
-            for (int j = 0; j < col; j++) {
+        for (int i = 0; i < grid.size(); i++) {
+            for (int j = 0; j < grid[i].size(); j++) {
                 if (grid[i][j] == 1) {
-                    iPerimeter += 4;
+                    perimeter += 4;
+
                     if (i > 0 && grid[i - 1][j] == 1)
-                        iPerimeter -= 2;
+                        perimeter--;
+
+                    if (i < grid.size() - 1 && grid[i + 1][j] == 1)
+                        perimeter--;
+
                     if (j > 0 && grid[i][j - 1] == 1)
-                        iPerimeter -= 2;
+                        perimeter--;
+
+                    if (j < grid[i].size() - 1 && grid[i][j + 1] == 1)
+                        perimeter--;
                 }
             }
         }
-        return iPerimeter;
+
+        return perimeter;
     }
 };
