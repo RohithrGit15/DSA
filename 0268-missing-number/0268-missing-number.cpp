@@ -4,13 +4,21 @@ public:
         
         sort(nums.begin(),nums.end());
 
-        for(int i =0;i < nums.size();i++)
+        int left = 0;
+        int right = nums.size() - 1;
+
+        while(left <= right)
         {
-            if(i < nums[i])
-            {
-                return i;
-            }
+            int mid = right - left /2;
+             if(nums[mid] > mid)
+             {
+                right = mid -1;
+             }
+             else
+             {
+                left = mid + 1;
+             }
         }
-        return nums.size();
+        return left;
     }
 };
