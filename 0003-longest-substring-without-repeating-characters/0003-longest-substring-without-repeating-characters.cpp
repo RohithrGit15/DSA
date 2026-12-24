@@ -3,21 +3,18 @@ public:
     int lengthOfLongestSubstring(string s) {
         
         int maxCount = 0;
+        int left = 0;
+        int arr[256] =  {0};
 
-        for(int i = 0;i < s.size();i++)
+        for(int right = 0;right < s.size();right++)
         {
-            vector<bool> visited(256,false);
-            int count = 0;
-            for(int j = i;j < s.size();j++)
-            {
-                if(visited[s[j]])
-                {
-                    break;
-                }
-                count++;
-                visited[s[j]] = true;
-            }
-            maxCount = max(count,maxCount);
+               while(arr[s[right]] == 1)
+               {
+                arr[s[left]] = 0;
+                left++;
+               }
+               arr[s[right]] = 1;
+               maxCount = max(maxCount,right - left +1);
         }
         return maxCount;
     }
