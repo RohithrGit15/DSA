@@ -8,25 +8,28 @@
  */
 class Solution {
 public:
-    ListNode* detectCycle(ListNode* head) {
+    ListNode *detectCycle(ListNode *head) {
+        
+        if (!head || !head->next) return nullptr;
 
-        ListNode* slow = head;
-        ListNode* fast = head;
+        ListNode* slow  = head;
+        ListNode* fast =head;
 
-        while (fast != NULL && fast->next != NULL) {
+        while(fast && fast->next)
+        {
             slow = slow->next;
             fast = fast->next->next;
-
-            if (slow == fast) {
-                ListNode* newNode = head;
-                while (slow != newNode) {
+            if(slow == fast)
+            {
+                ListNode* entry = head;
+                while(entry != slow)
+                {
                     slow = slow->next;
-                    newNode = newNode->next;
+                    entry = entry->next;
                 }
-                return newNode;
+                return entry;
             }
         }
-         return NULL;
+        return nullptr;
     }
-   
 };
